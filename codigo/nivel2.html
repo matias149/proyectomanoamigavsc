@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nivel 2</title>
+    <link rel="stylesheet" href="../estilos/style.css">
+</head>
+<body>
+
+    <div id="transicion"></div>
+
+    <button class="btn-regresar" onclick="irPagina('lenguajes.html')">
+        ⬅ Volver
+    </button>
+
+    <h1 style="margin-top: 60px;"class="titulo-nivel">Nivel 2</h1>
+
+    <div class="panel-central">
+        <div id="dialogoRPG" class="dialogo-rpg">
+
+            <img id="retratoMaestro"
+            src="../estilos/profe1.png"
+            class="retrato">
+
+            <div class="caja-texto">
+                <h3 id="nombreRPG">Profesor Leo</h3>
+                <p id="textoRPG">Hola!</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="contador">
+        Aciertos: <span id="aciertos">0</span>/3
+    </div>
+
+    <main class="nivel2-contenedor">
+        <section class="opciones" id="opciones"></section>
+
+        <section class="imagen-juego">
+            <img id="imagenJuego" src="" alt="Imagen del reto">
+        </section>
+
+
+    </main>
+
+
+
+    <img id="feedbackImg" class="feedback-img" src="" alt="mensaje">
+
+
+    <script>
+        const preguntas = [
+            {
+                imagen: "../estilos/perro.png",
+                correcta: "P",
+                opciones: ["P", "G", "M"]
+            },
+            {
+                imagen: "../estilos/gato.png",
+                correcta: "G",
+                opciones: ["G", "T", "C"]
+            },
+            {
+                imagen: "../estilos/manzana.png",
+                correcta: "M",
+                opciones: ["M", "A", "N"]
+            },
+            {
+                imagen: "../estilos/sol.png",
+                correcta: "S",
+                opciones: ["S", "L", "R"]
+            },
+            {
+                imagen: "../estilos/abeja.png",
+                correcta: "A",
+                opciones: ["L", "A", "U"]
+            },
+            {
+                imagen: "../estilos/avion.png",
+                correcta: "A",
+                opciones: ["A", "N", "B"]
+            }
+        ];
+
+        let bolsaPreguntas = [];
+        let respuestaCorrecta = "";
+        let aciertosTotales = 0;
+        let bloqueo = false;
+
+        function mezclar(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function mostrarFeedback(src, tiempo = 1200) {
+            const feedback = document.getElementById("feedbackImg");
+            feedback.src = src;
+            feedback.classList.add("visible");
+
+            clearTimeout(feedback._timer);
+            feedback._timer = setTimeout(() => {
+                feedback.classList.remove("visible");
+            }, tiempo);
+        }
+
+        function cargarSiguientePregunta() {
+            if (bolsaPreguntas.length === 0) {
+                bolsaPreguntas = [...preguntas];
+            }
+
+            const indice = Math.floor(Math.random() * bolsaPreguntas.length);
+            const pregunta = bolsaPreguntas.splice(indice, 1)[0];
+
+            respuestaCorrecta = pregunta.correcta;
+
+            document.getElementById("imagenJuego").src = pregunta.imagen;
+
+            const contenedor = document.getElementById("opciones");
+            contenedor.innerHTML = "";
+
+            const opciones = mezclar([...pregunta.opciones]);
+
+            opciones.forEach((letra) => {
+                const btn = document.createElement("button");
+                btn.className = "opcion-letra";
+                btn.textContent = letra;
+
+                btn.onclick = () => verificarRespuesta(letra, btn);
+
+                contenedor.appendChild(btn);
+            });
+        }
+
+        function verificarRespuesta(letra, btn) {
+            if (bloqueo) return;
+
+            if (letra === respuestaCorrecta) {
+                bloqueo = true;
+                aciertosTotales++;
+                document.getElementById("aciertos").textContent = aciertosTotales;
+
+                mostrarFeedback("../estilos/acertaste.png", 1100);
+
+                setTimeout(() => {
+                    if (aciertosTotales >= 3) {
+                        mostrarFeedback("../estilos/ganaste.png", 1600);
+
+                        setTimeout(() => {
+                            irPagina("nivel3.html");
+                        }, 1600);
+                    } else {
+                        cargarSiguientePregunta();
+                        bloqueo = false;
+                    }
+                }, 1100);
+
+            } else {
+                bloqueo = true;
+
+                btn.classList.add("btn-error");
+
+                const centro = btn.getBoundingClientRect().left + (btn.getBoundingClientRect().width / 2);
+                const saleIzquierda = centro < window.innerWidth / 2;
+
+                btn.classList.add(saleIzquierda ? "sale-izquierda" : "sale-derecha");
+
+                mostrarFeedback("../estilos/intentalo.png.png", 1200);
+
+                setTimeout(() => {
+                    btn.remove();
+                    bloqueo = false;
+                }, 750);
+            }
+        }
+
+        function irPagina(pagina) {
+            const t = document.getElementById("transicion");
+            t.style.top = "0";
+
+            setTimeout(() => {
+                window.location.href = pagina;
+            }, 800);
+        }
+
+    window.onload = () => {
+
+        const t = document.getElementById("transicion");
+
+        t.style.top = "0";
+
+        setTimeout(() => {
+            t.style.top = "-150vh";
+        }, 50);
+
+        cargarSiguientePregunta();
+
+        let nombre = localStorage.getItem("maestroNombre");
+        let imagen = localStorage.getItem("maestroImagen");
+
+        if(nombre && imagen){
+            document.getElementById("nombreRPG").textContent = nombre;
+            document.getElementById("retratoMaestro").src = imagen;
+        }
+
+        document.getElementById("textoRPG").textContent =
+        "Observa la imagen y elige la letra con la que comienza.";
+        hablar("Presiona la letra que inicia");
+    };
+
+    let id = localStorage.getItem("maestroID") || 1;
+
+    if(id == 1){
+        nombreRPG.textContent = "Sonic";
+        retratoMaestro.src = "../estilos/profe1.png";
+    }
+
+    if(id == 2){
+        nombreRPG.textContent = "Mario bros";
+        retratoMaestro.src = "../estilos/profe2.png";
+    }
+
+    if(id == 3){
+        nombreRPG.textContent = "Leonardo";
+        retratoMaestro.src = "../estilos/profe3.png";
+    }
+
+    function hablar(texto){
+
+    const mensaje = new SpeechSynthesisUtterance(texto);
+
+    mensaje.lang = "es-MX";
+    mensaje.rate = 1.6;
+    mensaje.pitch = 0.5;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(mensaje);
+    }
+    </script>
+
+</body>
+</html>

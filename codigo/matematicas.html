@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>numeros</title>
+    <link rel="stylesheet" href="../estilos/style.css">
+</head>
+<body>
+
+    <button class="btn-regresar" onclick="irInicio()">
+        ⬅ Regresar
+    </button>
+
+    <div id="transicion" class="activo"></div>
+
+    <script>
+    window.onload = () => {
+        const t = document.getElementById("transicion");
+        setTimeout(() => {
+            t.classList.remove("activo");
+        }, 50);
+    };
+
+    function irInicio() {
+        const t = document.getElementById("transicion");
+
+        t.classList.add("activo");
+
+        setTimeout(() => {
+            window.location.href = "inicio.html";
+        }, 800);
+    }
+    </script>
+
+</body>
+</html>

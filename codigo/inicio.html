@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paso a Pasito</title>
+<link rel="stylesheet" href="../estilos/style.css">
+</head>
+
+<body>
+
+<!-- muro transición -->
+<div id="transicion" class="activo"></div>
+
+<div class="panel-central">
+
+
+    <!-- encabezado -->
+    <div class="encabezado-panel">
+
+        <img src="../estilos/logo.png" class="logo-panel">
+
+        <h1 class="titulo-panel">
+            paso a pasito
+        </h1>
+
+    </div>
+
+
+</div>
+
+<!-- BOTÓN LENGUAJES -->
+<button class="btn izquierda" onclick="irPagina('lenguajes.html')">
+    <img src="../estilos/image.png" alt="Lenguajes">
+</button>
+
+<!-- BOTÓN MATEMÁTICAS -->
+<button class="btn derecha" onclick="irPagina('matematicas.html')">
+    <img src="../estilos/image2.png" alt="Matemáticas">
+</button>
+
+<!-- BOTÓN MAESTROS -->
+<button style="margin-bottom: 80px ;" class="btn-maestros" onclick="abrirMaestros()">
+    👨‍🏫 Maestros
+</button>
+
+<!-- PANEL MAESTROS -->
+<div id="panelMaestros" class="panel-maestros oculto">
+
+    <button class="cerrar-panel" onclick="cerrarMaestros()">✖</button>
+
+    <h2 class="titulo-maestros">Elige un maestro</h2>
+
+    <div class="lista-maestros">
+
+    <img src="../estilos/profe1.png" class="mini-maestro"
+    onclick="elegirMaestro(1)">
+
+    <img src="../estilos/profe2.png" class="mini-maestro"
+    onclick="elegirMaestro(2)">
+
+    <img src="../estilos/profe3.png" class="mini-maestro"
+    onclick="elegirMaestro(3)">
+    </div>
+
+    <div class="zona-dialogo">
+
+        <img id="maestroGrande"
+        src="../estilos/profe1.png"
+        class="maestro-grande">
+
+        <div class="burbuja-dialogo">
+
+            <h3 id="nombreMaestro">Profesor Leo</h3>
+
+            <p id="textoMaestro">
+                Selecciona un maestro para escuchar consejos.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+/* transición al entrar */
+window.onload = () => {
+    const t = document.getElementById("transicion");
+
+    setTimeout(() => {
+        t.classList.remove("activo");
+    }, 50);
+
+    // Maestro por defecto
+    function elegirMaestro(imagen, nombre, texto) {
+
+    document.getElementById("maestroGrande").src = imagen;
+    document.getElementById("nombreMaestro").textContent = nombre;
+    document.getElementById("textoMaestro").textContent = texto;
+
+    localStorage.setItem("maestroImagen", imagen);
+    localStorage.setItem("maestroNombre", nombre);
+    }
+};
+
+/* cambiar página */
+function irPagina(pagina) {
+    const t = document.getElementById("transicion");
+
+    t.classList.add("activo");
+
+    setTimeout(() => {
+        window.location.href = pagina;
+    }, 800);
+}
+
+/* abrir panel */
+function abrirMaestros() {
+    document.getElementById("panelMaestros").classList.remove("oculto");
+}
+
+/* cerrar panel */
+function cerrarMaestros() {
+    document.getElementById("panelMaestros").classList.add("oculto");
+}
+
+/* cambiar maestro */
+function elegirMaestro(id){
+
+    localStorage.setItem("maestroID", id);
+
+    if(id == 1){
+        document.getElementById("maestroGrande").src = "../estilos/profe1.png";
+        document.getElementById("nombreMaestro").textContent = "Sonic";
+        document.getElementById("textoMaestro").textContent =
+        "Hola! Presiona Lenguajes para aprender letras.";
+        hablar("Hola! Presiona Lenguajes para aprender letras.", "hombre");
+    }
+
+    if(id == 2){
+        document.getElementById("maestroGrande").src = "../estilos/profe2.png";
+        document.getElementById("nombreMaestro").textContent = "Mario bros";
+        document.getElementById("textoMaestro").textContent =
+        "Hola! Aprende números y retos.";
+        hablar("Hola! Aprende números y retos.", "hombre");
+    }
+
+    if(id == 3){
+        document.getElementById("maestroGrande").src = "../estilos/profe3.png";
+        document.getElementById("nombreMaestro").textContent = "Leonardo";
+        document.getElementById("textoMaestro").textContent =
+        "Completa niveles para avanzar.";
+        hablar("Completa niveles para avanzar.", "hombre");
+    }
+
+    function hablar(texto, tipo){
+
+        const mensaje = new SpeechSynthesisUtterance(texto);
+
+        let voces = speechSynthesis.getVoices();
+
+        if(tipo == "mujer"){
+
+            let vozMujer =
+            voces.find(v => v.name.includes("Sabina")) ||
+            voces.find(v => v.name.includes("Google español")) ||
+            voces.find(v => v.lang.includes("es"));
+
+            if(vozMujer) mensaje.voice = vozMujer;
+
+            mensaje.pitch = 1.8;
+            mensaje.rate = 1.1;
+
+        }else{
+
+            let vozHombre =
+            voces.find(v => v.name.includes("Microsoft")) ||
+            voces.find(v => v.lang.includes("es"));
+
+            if(vozHombre) mensaje.voice = vozHombre;
+
+            mensaje.pitch = 1.2;
+            mensaje.rate = 1;
+        }
+
+        mensaje.lang = "es-MX";
+
+        speechSynthesis.cancel();
+        speechSynthesis.speak(mensaje);
+    }
+}
+</script>
+
+</body>
+</html>

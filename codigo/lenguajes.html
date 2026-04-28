@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primer nivel - Lenguajes</title>
+    <link rel="stylesheet" href="../estilos/style.css">
+</head>
+<body>
+
+    <div id="transicion" class="activo"></div>
+
+    <button class="btn-regresar" onclick="irPagina('inicio.html')">
+        ⬅ Regresar
+    </button>
+
+    <h1 class="titulo-nivel">Primer nivel</h1>
+
+    <section class="contenedor-letras">
+        <button class="letra-btn c1" onclick="pronunciar('A')">A</button>
+        <button class="letra-btn c2" onclick="pronunciar('b')">B</button>
+        <button class="letra-btn c3" onclick="pronunciar('C')">C</button>
+        <button class="letra-btn c4" onclick="pronunciar('D')">D</button>
+        <button class="letra-btn c5" onclick="pronunciar('E')">E</button>
+        <button class="letra-btn c6" onclick="pronunciar('F')">F</button>
+        <button class="letra-btn c7" onclick="pronunciar('G')">G</button>
+        <button class="letra-btn c8" onclick="pronunciar('H')">H</button>
+        <button class="letra-btn c9" onclick="pronunciar('I')">I</button>
+        <button class="letra-btn c10" onclick="pronunciar('J')">J</button>
+        <button class="letra-btn c11" onclick="pronunciar('K')">K</button>
+        <button class="letra-btn c12" onclick="pronunciar('L')">L</button>
+        <button class="letra-btn c13" onclick="pronunciar('M')">M</button>
+        <button class="letra-btn c14" onclick="pronunciar('N')">N</button>
+        <button class="letra-btn c15" onclick="pronunciar('Ñ')">Ñ</button>
+        <button class="letra-btn c16" onclick="pronunciar('O')">O</button>
+        <button class="letra-btn c17" onclick="pronunciar('P')">P</button>
+        <button class="letra-btn c18" onclick="pronunciar('Q')">Q</button>
+        <button class="letra-btn c19" onclick="pronunciar('R')">R</button>
+        <button class="letra-btn c20" onclick="pronunciar('S')">S</button>
+        <button class="letra-btn c21" onclick="pronunciar('T')">T</button>
+        <button class="letra-btn c22" onclick="pronunciar('U')">U</button>
+        <button class="letra-btn c23" onclick="pronunciar('V')">V</button>
+        <button class="letra-btn c24" onclick="pronunciar('W')">W</button>
+        <button class="letra-btn c25" onclick="pronunciar('X')">X</button>
+        <button class="letra-btn c26" onclick="pronunciar('Y')">Y</button>
+        <button class="letra-btn c27" onclick="pronunciar('Z')">Z</button>
+    </section>
+
+    <img id="feedbackImg" class="feedback-img" src="" alt="mensaje">
+
+            <div id="dialogoRPG" class="dialogo-rpg">
+
+                <img id="retratoMaestro"
+                src="../estilos/profe1.png"
+                class="retrato">
+
+                <div class="caja-texto">
+                    <h3 id="nombreRPG">Profesor Leo</h3>
+                    <p id="textoRPG">Hola!</p>
+                </div>
+
+            </div>
+
+    <button class="btn-nivel2" onclick="irPagina('nivel2.html')">
+    ➡ Nivel 2
+    </button>
+
+    <script>
+        function pronunciar(letra) {
+            const mensaje = new SpeechSynthesisUtterance(letra);
+            mensaje.lang = "es-MX";
+            mensaje.rate = 1.1;
+            mensaje.pitch = 1.3;
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(mensaje);
+        }
+
+        function irPagina(pagina) {
+            const t = document.getElementById("transicion");
+            t.classList.add("activo");
+
+            setTimeout(() => {
+                window.location.href = pagina;
+            }, 900);
+        }
+
+    window.onload = () => {
+
+        const t = document.getElementById("transicion");
+
+        setTimeout(() => {
+            t.classList.remove("activo");
+        }, 50);
+
+        let nombre = localStorage.getItem("maestroNombre");
+        let imagen = localStorage.getItem("maestroImagen");
+
+        if(nombre && imagen){
+            document.getElementById("nombreRPG").textContent = nombre;
+            document.getElementById("retratoMaestro").src = imagen;
+        }
+
+        document.getElementById("textoRPG").textContent =
+        "Presiona una letra para escuchar su sonido.";
+        hablar("Presiona una letra para escuchar su sonido.");
+    };
+
+    let id = localStorage.getItem("maestroID") || 1;
+
+    if(id == 1){
+        nombreRPG.textContent = "Sonic";
+        retratoMaestro.src = "../estilos/profe1.png";
+    }
+
+    if(id == 2){
+        nombreRPG.textContent = "Mario bros";
+        retratoMaestro.src = "../estilos/profe2.png";
+    }
+
+    if(id == 3){
+        nombreRPG.textContent = "Leonardo";
+        retratoMaestro.src = "../estilos/profe3.png";
+    }
+
+    function hablar(texto){
+
+    const mensaje = new SpeechSynthesisUtterance(texto);
+
+    mensaje.lang = "es-MX";
+    mensaje.rate = 1.6;
+    mensaje.pitch = 0.5;
+
+    speechSynthesis.cancel();
+    speechSynthesis.speak(mensaje);
+}
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,560 @@
+html,body{
+    margin:0;
+    height:100%;
+}
+
+body{
+    background-image:url("fondolegos.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+/* MURO */
+#transicion{
+    position:fixed;
+    top:-200vh;
+    left:0;
+    width:100vw;
+    height:120vh;
+    background-image:url("fondolegos2.png");
+    background-size:cover;
+    z-index:9999;
+    transition:top .8s ease;
+}
+
+#transicion.activo{
+    top:0;
+}
+
+/* PANEL CENTRAL */
+.panel-central{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:1700px;
+    height:800px;
+    border-radius:30px;
+    background:rgba(167,216,255,.90);
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+    z-index:-1;
+}
+
+/* HEADER */
+.encabezado-panel{
+    position:absolute;
+    top:10px;
+    left:15px;
+    width:calc(100% - 30px);
+    height:75px;
+    border-radius:20px;
+    background:linear-gradient(145deg,#4facfe,#00c6ff,#43e97b);
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:0 15px;
+}
+
+.logo-panel{
+    width:55px;
+    height:55px;
+    background:white;
+    border-radius:15px;
+    padding:6px;
+    object-fit:contain;
+}
+
+.titulo-panel{
+    margin:0;
+    color:white;
+    font-size:30px;
+    font-family:Arial Black;
+}
+
+/* BOTONES PRINCIPALES */
+.btn{
+    position:absolute;
+    top:50%;
+    border:none;
+    background:none;
+    cursor:pointer;
+    z-index:2;
+    animation:rebote 3s ease-in-out infinite;
+}
+
+.btn img{
+    width:220px;
+}
+
+.izquierda{
+    left:20%;
+    animation-delay:0s;
+}
+
+.derecha{
+    right:20%;
+    animation-delay:1.5s;
+}
+
+@keyframes rebote{
+
+0%{
+transform:translateY(-50%) translateY(40px);
+}
+
+50%{
+transform:translateY(-50%) translateY(-40px);
+}
+
+100%{
+transform:translateY(-50%) translateY(40px);
+}
+
+}
+
+.btn:hover img{
+    transform:scale(1.1);
+}
+
+/* BOTÓN MAESTROS */
+.btn-maestros{
+    position:absolute;
+    bottom:35px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:16px 28px;
+    font-size:24px;
+    border:none;
+    border-radius:18px;
+    background:#ffcc00;
+    cursor:pointer;
+    z-index:5;
+    box-shadow:0 10px 20px rgba(0,0,0,.25);
+}
+
+.btn-maestros:hover{
+    transform:translateX(-50%) scale(1.08);
+}
+
+/* PANEL MAESTROS */
+.panel-maestros{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:900px;
+    max-width:95%;
+    height:520px;
+    background:linear-gradient(145deg,#ffffff,#ececec);
+    border-radius:30px;
+    box-shadow:0 20px 45px rgba(0,0,0,.35);
+    z-index:999;
+    padding:25px;
+    box-sizing:border-box;
+}
+
+.oculto{
+    display:none;
+}
+
+.cerrar-panel{
+    position:absolute;
+    top:15px;
+    right:15px;
+    width:40px;
+    height:40px;
+    border:none;
+    border-radius:50%;
+    background:red;
+    color:white;
+    cursor:pointer;
+}
+
+.titulo-maestros{
+    text-align:center;
+    font-size:34px;
+    margin-top:0;
+}
+
+.lista-maestros{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+}
+
+.mini-maestro{
+    width:110px;
+    height:110px;
+    object-fit:contain;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.mini-maestro:hover{
+    transform:scale(1.1);
+}
+
+.zona-dialogo{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+}
+
+.maestro-grande{
+    width:220px;
+    height:220px;
+    object-fit:contain;
+}
+
+.burbuja-dialogo{
+    width:420px;
+    min-height:180px;
+    background:white;
+    border-radius:25px;
+    padding:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,.18);
+}
+
+#nombreMaestro{
+    margin-top:0;
+    font-size:28px;
+}
+
+#textoMaestro{
+    font-size:22px;
+    line-height:1.4;
+}
+
+/* ========================= */
+/* NIVEL 1 - LENGUAJES */
+/* ========================= */
+
+.titulo-nivel{
+    text-align:center;
+    margin:35px 0 20px;
+    font-size:52px;
+    color:white;
+    font-family:Arial Black, sans-serif;
+    text-shadow:3px 3px 0 rgba(0,0,0,.30);
+}
+
+/* panel de letras */
+.contenedor-letras{
+    width:min(1250px, 92%);
+    margin:0 auto;
+
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:14px;
+
+    padding:25px;
+    border-radius:28px;
+
+    background:rgba(167,216,255,.85);
+    backdrop-filter:blur(5px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+
+    justify-items:center;
+}
+
+/* botones letras */
+.letra-btn{
+    width:120px;
+    height:120px;
+    border:none;
+    border-radius:18px;
+
+    font-size:60px;
+    font-weight:bold;
+    color:white;
+
+    cursor:pointer;
+
+    box-shadow:0 8px 16px rgba(0,0,0,.25);
+
+    transition:transform .18s, filter .18s;
+}
+
+.letra-btn:hover{
+    transform:scale(1.08);
+    filter:brightness(1.08);
+}
+
+.letra-btn:active{
+    transform:scale(.95);
+}
+
+/* texto abajo */
+.texto-abajo{
+    text-align:center;
+    margin:35px 0 20px;
+    font-size:56px;
+    color:white;
+    font-family:Arial Black, sans-serif;
+    text-shadow:2px 2px 0 rgba(0,0,0,.35);
+}
+
+/* botón nivel 2 */
+.btn-nivel2{
+    position:absolute;
+    left:20px;
+    bottom:25px;
+
+    padding:12px 22px;
+    font-size:20px;
+
+    border:none;
+    border-radius:14px;
+
+    background:#ffcc00;
+    cursor:pointer;
+
+    box-shadow:0 8px 16px rgba(0,0,0,.25);
+}
+
+.btn-nivel2:hover{
+    transform:scale(1.08);
+}
+
+/* botón regresar */
+.btn-regresar{
+    position:absolute;
+    top:20px;
+    left:20px;
+
+    padding:12px 22px;
+    font-size:20px;
+
+    border:none;
+    border-radius:14px;
+
+    background:#ffcc00;
+    cursor:pointer;
+
+    box-shadow:0 8px 16px rgba(0,0,0,.25);
+}
+
+.btn-regresar:hover{
+    transform:scale(1.08);
+}
+
+/* colores */
+.c1{background:#ff6b6b;}
+.c2{background:#ff9f43;}
+.c3{background:#feca57;}
+.c4{background:#1dd1a1;}
+.c5{background:#48dbfb;}
+.c6{background:#5f27cd;}
+.c7{background:#54a0ff;}
+.c8{background:#ee5253;}
+.c9{background:#10ac84;}
+.c10{background:#f368e0;}
+.c11{background:#00d2d3;}
+.c12{background:#576574;}
+.c13{background:#ff6b81;}
+.c14{background:#2e86de;}
+.c15{background:#c44569;}
+.c16{background:#ffb142;}
+.c17{background:#0abde3;}
+.c18{background:#8e44ad;}
+.c19{background:#2ecc71;}
+.c20{background:#e67e22;}
+.c21{background:#9b59b6;}
+.c22{background:#3498db;}
+.c23{background:#16a085;}
+.c24{background:#d35400;}
+.c25{background:#7f8c8d;}
+.c26{background:#2980b9;}
+.c27{background:#27ae60;}
+
+/* ======================= */
+/* NIVEL 2 */
+/* ======================= */
+
+.contador{
+    text-align:center;
+    margin-top:10px;
+    font-size:28px;
+    color:white;
+    font-family:Arial Black, sans-serif;
+    text-shadow:2px 2px 0 rgba(0,0,0,.35);
+}
+
+/* contenedor principal */
+.nivel2-contenedor{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:60px;
+    margin-top:40px;
+}
+
+/* columna botones */
+.opciones{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+/* botones letras */
+.opcion-letra{
+    width:100px;
+    height:100px;
+
+    border:none;
+    border-radius:20px;
+
+    background:#ff6b6b;
+    color:white;
+
+    font-size:42px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:0 8px 16px rgba(0,0,0,.25);
+
+    transition:.2s;
+}
+
+.opcion-letra:hover{
+    transform:scale(1.08);
+    filter:brightness(1.08);
+}
+
+.opcion-letra:active{
+    transform:scale(.95);
+}
+
+/* imagen centro */
+.imagen-juego img{
+    width:320px;
+    height:auto;
+
+    border-radius:22px;
+
+    box-shadow:0 15px 25px rgba(0,0,0,.35);
+}
+
+/* feedback acertaste */
+.feedback-img{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(.8);
+
+    width:min(450px,85vw);
+
+    opacity:0;
+    pointer-events:none;
+
+    z-index:10000;
+
+    transition:.25s;
+}
+
+.feedback-img.visible{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+}
+
+/* error */
+.btn-error{
+    background:#ff2222 !important;
+    outline:5px solid rgba(255,0,0,.6);
+}
+
+/* sale izquierda */
+@keyframes saleIzquierda{
+    from{
+        transform:translateX(0);
+        opacity:1;
+    }
+
+    to{
+        transform:translateX(-140vw);
+        opacity:0;
+    }
+}
+
+/* sale derecha */
+@keyframes saleDerecha{
+    from{
+        transform:translateX(0);
+        opacity:1;
+    }
+
+    to{
+        transform:translateX(140vw);
+        opacity:0;
+    }
+}
+
+.sale-izquierda{
+    animation:saleIzquierda .7s forwards;
+}
+
+.sale-derecha{
+    animation:saleDerecha .7s forwards;
+}
+
+/* DIALOGO RPG */
+
+.dialogo-rpg{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:88%;
+    max-width:1100px;
+    height:160px;
+
+    background:linear-gradient(
+        to top,
+        rgba(0,0,140,.92),
+        rgba(0,80,255,.75)
+    );
+
+    border:4px solid white;
+    border-radius:18px;
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    padding:15px;
+
+}
+
+.retrato{
+    width:115px;
+    height:115px;
+    object-fit:contain;
+
+    background:white;
+    border-radius:12px;
+    padding:5px;
+}
+
+.caja-texto{
+    color:white;
+    flex:1;
+}
+
+#nombreRPG{
+    margin:0;
+    font-size:24px;
+}
+
+#textoRPG{
+    margin-top:10px;
+    font-size:22px;
+    line-height:1.4;
+}
